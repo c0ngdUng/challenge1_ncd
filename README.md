@@ -120,6 +120,8 @@ Mở `http://127.0.0.1:8088`. MySQL tự import schema/seed **chỉ khi volume d
 
 ## Deploy public trên hosting PHP/MySQL
 
+**InfinityFree:** xem [gói triển khai và quy trình riêng](deploy/INFINITYFREE.md). Tạo gói bằng `python scripts/package-infinityfree.py`; ZIP nằm cạnh thư mục project. Gói này phù hợp giới hạn chỉ dùng `htdocs` của InfinityFree và không chứa thông tin đăng nhập.
+
 ### Vì sao phải thay 000webhost
 
 Hostinger thông báo 000webhost đóng cửa hoàn toàn ngày **14/10/2024**: [thông báo chính thức](https://www.hostinger.com/blog/000webhost-closes/). Không thể đăng ký lại subdomain `000webhostapp.com` như đề cũ. Cần mentor đồng ý hosting thay thế; vẫn giữ PHP thuần và MySQL.
