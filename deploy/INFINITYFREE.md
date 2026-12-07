@@ -17,6 +17,8 @@ Lệnh xuất `../challenge1_NguyenCongDung_InfinityFree.zip`. Gói chỉ chứa
 5. Kiểm tra HTTPS và bốn tài khoản mẫu. Thử trực tiếp `/config/local.php`, `/app/bootstrap.php`, `/views/login.php`, `/storage/` và một tệp upload; tất cả phải bị chặn. Với Apache, HTTP 403 là kết quả hợp lệ.
 6. Chạy các luồng giáo viên/sinh viên theo `README.md` và ghi URL thật vào bài nộp. Sau khi nghiệm thu, có thể đổi mật khẩu demo nếu đề không bắt buộc giữ nguyên.
 
+Có thể upload tự động bằng `python scripts/upload-infinityfree.py` sau khi đặt các biến môi trường `IF_FTP_HOST`, `IF_FTP_USER`, `IF_FTP_PASSWORD`, `IF_REMOTE_HTDOCS`, `IF_DB_HOST`, `IF_DB_NAME`, `IF_DB_USER`, `IF_DB_PASSWORD`. Script dùng FTP qua TLS, upload `index.php` cuối cùng, không xóa file trên server và không ghi mật khẩu DB ra ổ đĩa. Database vẫn cần tạo và import bằng control panel/phpMyAdmin trước khi chạy script.
+
 Không dùng PHP server tích hợp để kiểm tra `.htaccess`: server này bỏ qua tệp đó. Nếu hosting không áp dụng `.htaccess` hoặc để lộ tệp riêng tư, dừng triển khai và đổi nhà cung cấp.
 
 Nguồn: [InfinityFree features](https://www.infinityfree.com/), [quy tắc htdocs](https://forum.infinityfree.com/t/how-to-write-outside-the-htdocs-directory/34658), [giới hạn tệp](https://forum.infinityfree.com/t/file-size-and-upload-limits/49308).
