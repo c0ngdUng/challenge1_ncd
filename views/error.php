@@ -1,0 +1,1 @@
+<section class="panel empty"><span>!</span><h1><?= e($title) ?></h1><p><?= e($errorMessage) ?></p><a class="button" href="<?= e(url(current_user() ? 'dashboard' : 'login')) ?>">Về trang chính</a></section>

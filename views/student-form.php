@@ -1,0 +1,8 @@
+<a class="back-link" href="<?= e(url('users')) ?>">Về danh sách thành viên</a>
+<section class="page-heading"><div><span class="eyebrow">QUẢN LÝ THÀNH VIÊN</span><h1><?= $student ? 'Chỉnh sửa sinh viên' : 'Thêm sinh viên mới' ?></h1><p>Thông tin đầy đủ giúp cả lớp dễ dàng kết nối.</p></div></section>
+<form class="panel form-stack form-panel" method="post" action="<?= e(url('student-form', $student ? ['id' => $student['id']] : [])) ?>">
+    <?= csrf_field() ?><input type="hidden" name="action" value="student_save"><input type="hidden" name="id" value="<?= e($student['id'] ?? '') ?>">
+    <div class="form-grid"><label>Tên đăng nhập<input name="username" value="<?= e($student['username'] ?? '') ?>" pattern="[a-zA-Z0-9_]{3,50}" maxlength="50" required><small>3–50 ký tự chữ, số hoặc dấu gạch dưới.</small></label><label>Họ và tên<input name="full_name" value="<?= e($student['full_name'] ?? '') ?>" minlength="2" maxlength="100" required></label><label>Email<input type="email" name="email" value="<?= e($student['email'] ?? '') ?>" maxlength="190" required></label><label>Số điện thoại<input type="tel" name="phone" value="<?= e($student['phone'] ?? '') ?>" pattern="\+?[0-9]{9,15}" maxlength="16" required></label></div>
+    <label><?= $student ? 'Mật khẩu mới (để trống để giữ nguyên)' : 'Mật khẩu' ?><input type="password" name="password" minlength="8" maxlength="72" autocomplete="new-password" <?= $student ? '' : 'required' ?>><small>8–72 byte, gồm chữ hoa, chữ thường, số và ký tự đặc biệt.</small></label>
+    <div class="form-actions"><button class="button" type="submit">Lưu sinh viên</button><a class="button secondary" href="<?= e(url('users')) ?>">Hủy</a></div>
+</form>

@@ -1,0 +1,9 @@
+.git
+artifacts
+docs
+tests
+storage
+node_modules
+*.zip
+config/local.php
+.env
