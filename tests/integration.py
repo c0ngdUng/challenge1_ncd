@@ -67,7 +67,7 @@ try:
     guest = requests.Session()
     check("Khách phải đăng nhập", "page=login" in get(guest, "users").url)
     r = guest.post(BASE + "?page=login", data={"action": "login", "username": "teacher1", "password": "123456a@A"})
-    check("Chặn POST thiếu CSRF", r.status_code == 419)
+    check("Chặn POST thiếu CSRF", r.status_code == 403)
     r = post(guest, "login", {"username": "' OR 1=1 --", "password": "bad"}, page="login")
     check("Không đăng nhập bằng SQL injection", "chưa đúng" in r.text and "page=login" in r.url)
     teacher = login("teacher1")

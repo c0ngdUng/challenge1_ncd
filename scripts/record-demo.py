@@ -3,6 +3,7 @@
 Requires Playwright + Chromium. Generates an ephemeral challenge filename only
 in memory; no answer manifest or persistent answer fixture is created.
 """
+import argparse
 import json
 import re
 import secrets
@@ -17,7 +18,10 @@ sys.stdout.reconfigure(encoding="utf-8")
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "artifacts"
 OUT.mkdir(exist_ok=True)
-BASE = "http://127.0.0.1:8088/index.php?page="
+parser = argparse.ArgumentParser()
+parser.add_argument('--base', default='http://127.0.0.1:8088')
+args = parser.parse_args()
+BASE = args.base.rstrip('/') + '/index.php?page='
 chapters = []
 started = time.monotonic()
 

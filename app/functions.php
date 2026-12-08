@@ -122,7 +122,7 @@ function validate_csrf(): void
 {
     $value = $_POST['csrf'] ?? '';
     if (! is_string($value) || ! hash_equals(csrf_token(), $value)) {
-        abort_request(419, 'Phiên biểu mẫu không hợp lệ. Tải lại trang và thử lại.');
+        abort_request(403, 'Phiên biểu mẫu không hợp lệ. Tải lại trang và thử lại.');
     }
 }
 

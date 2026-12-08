@@ -1,5 +1,6 @@
 Options -Indexes
 DirectoryIndex index.php
 <IfModule mod_headers.c>
+    Header onsuccess unset X-Content-Type-Options
     Header always set X-Content-Type-Options "nosniff"
 </IfModule>

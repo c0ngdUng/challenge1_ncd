@@ -5,6 +5,10 @@ RUN apt-get update && apt-get install -y --no-install-recommends libonig-dev \
 ENV APACHE_DOCUMENT_ROOT=/var/www/html/public
 RUN sed -ri 's!/var/www/html!/var/www/html/public!g' /etc/apache2/sites-available/*.conf /etc/apache2/apache2.conf
 COPY . /var/www/html/
+COPY config/environment.php /var/www/html/config/local.php
 RUN mkdir -p /var/www/html/storage && chown -R www-data:www-data /var/www/html/storage
 COPY docker/uploads.ini /usr/local/etc/php/conf.d/uploads.ini
+RUN sed -i 's/\r$//' /var/www/html/docker/start-web.sh \
+    && chmod +x /var/www/html/docker/start-web.sh
 EXPOSE 80
+CMD ["/var/www/html/docker/start-web.sh"]
