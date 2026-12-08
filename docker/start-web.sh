@@ -13,6 +13,10 @@ fi
 sed -i "s/^Listen [0-9][0-9]*$/Listen $web_port/" /etc/apache2/ports.conf
 sed -i "s/<VirtualHost \*:[0-9][0-9]*>/<VirtualHost *:$web_port>/" /etc/apache2/sites-available/000-default.conf
 
+# mod_php requires prefork; leave exactly one Apache process module enabled.
+a2dismod mpm_event mpm_worker >/dev/null
+a2enmod mpm_prefork >/dev/null
+
 # Volumes are mounted after the image is built; set permissions at startup.
 php /var/www/html/scripts/prepare-hosting.php
 storage_path="${STORAGE_PATH:-/var/www/html/storage}"
