@@ -63,6 +63,8 @@ with sync_playwright() as p:
     browser = p.chromium.launch(headless=True, slow_mo=180)
     context = browser.new_context(viewport={"width": 1440, "height": 960}, record_video_dir=str(OUT / "raw-video"), record_video_size={"width": 1440, "height": 960}, accept_downloads=True)
     page = context.new_page()
+    page.set_default_navigation_timeout(90000)
+    page.set_default_timeout(90000)
     page.on("dialog", lambda dialog: dialog.accept())
     errors = []
     page.on("pageerror", lambda error: errors.append(str(error)))

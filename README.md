@@ -2,16 +2,20 @@
 
 **Lớp Mình** — website quản lý sinh viên, tài liệu, bài tập và trò chơi giải đố cho một lớp học. Viết bằng **PHP thuần + MySQL**, không dùng framework, Composer, Bootstrap hay thư viện JavaScript bên ngoài ở runtime.
 
-Project: `challenge1_NguyenCongDung`. Chủ tài khoản GitHub: `c0ngdUng`.
+Project hosting: `challenge1_ncd`. Kho mã nguồn: https://github.com/c0ngdUng/challenge1_ncd. Chủ tài khoản: `c0ngdUng`.
 
-[Báo cáo PDF](docs/Challenge1_PhanTich_Va_BaoCao_NguyenCongDung.pdf) · [Báo cáo Word](docs/Challenge1_PhanTich_Va_BaoCao_NguyenCongDung.docx) · [Video và bộ bàn giao](https://github.com/c0ngdUng/challenge1_NguyenCongDung/releases/tag/v1.0.0)
+[Báo cáo kiểm định PDF](docs/Challenge1_KiemDinh_DoiChieu_YeuCau_20261208.pdf) · [Báo cáo Word](docs/Challenge1_KiemDinh_DoiChieu_YeuCau_20261208.docx) · [Video và bộ bàn giao](https://github.com/c0ngdUng/challenge1_ncd/releases/tag/v1.1.0)
 
 ## Trạng thái bàn giao
 
-- Đã xây dựng toàn bộ chức năng trong đề; đã chạy kiểm thử trên PHP 8.4.28 và MySQL 8.4.9.
-- 69/69 kiểm tra HTTP tích hợp đạt. Có kiểm tra trình duyệt desktop và mobile, video thao tác thực tế và báo cáo tiếng Việt trong bộ bàn giao.
-- **Theo lựa chọn của người dùng: bàn giao bộ deploy và hướng dẫn, chưa tạo hosting public**. 000webhost đã đóng cửa; xem hướng dẫn triển khai bên dưới. Không coi localhost hay GitHub Pages là link website PHP/MySQL đã deploy.
-- `database/schema.sql` và `database/seed.sql` có thể import bằng phpMyAdmin. SQL seed chứa bốn tài khoản bắt buộc và mật khẩu dạng hash, không chứa đáp án challenge.
+- **Website public:** https://challenge1-ncd-production.up.railway.app
+- PHP 8.4/Apache + MySQL thật; database riêng `challenge1a`, hai volume lưu bền database và upload; HTTPS và cookie Secure.
+- Đã chạy lại **69/69 kiểm tra HTTP** và **51/51 nghiệm thu bổ sung** trên bản public. Bản ZIP gốc cũng được kiểm tra độc lập; không dùng kết quả local thay bằng chứng hosting.
+- Đã sửa các khác biệt trên hosting: HTTP 403 cho CSRF, header nosniff không lặp, chọn Apache prefork và tính giới hạn đăng nhập theo IP khách từ Railway HTTP edge.
+- Bốn tài khoản theo đề giữ nguyên; database mẫu dùng `schema.sql` + `seed.sql`, không chứa đáp án challenge hoặc mật khẩu database.
+- Đã có video MP4 thao tác trên chính hosting public; báo cáo đối chiếu đầy đủ yêu cầu và bằng chứng trong release v1.1.0.
+- **Ngoại lệ so với đề cũ:** 000webhost ngừng hoạt động từ 14/10/2024. Người dùng chọn Railway thay thế; project giữ tên `challenge1_ncd`, hostname dùng `challenge1-ncd`. Railway trial có hạn; kiểm tra Billing trước ngày nghiệm thu, không coi đây là hosting miễn phí vĩnh viễn.
+- Kho `challenge1_NguyenCongDung` cũ hiện trả 404; kho `challenge1_ncd` thay thế đã giữ lịch sử source và bổ sung bản hoàn chỉnh. Các báo cáo cũ trong docs là lịch sử; báo cáo kiểm định ngày 08/12/2026 là bản hiện hành.
 
 ## Tài khoản mentor yêu cầu
 
@@ -29,7 +33,7 @@ Project: `challenge1_NguyenCongDung`. Chủ tài khoản GitHub: `c0ngdUng`.
 | Tiêu chí trong đề | Điểm | Cách thực hiện |
 | --- | ---: | --- |
 | Giao diện HTML/CSS sạch, rõ ràng | 1 | Responsive; sidebar, dashboard, thẻ thành viên, biểu mẫu có nhãn, thông báo, trạng thái rỗng |
-| Deploy public và tên website | 1 | Bộ mã đã sẵn sàng; cần hosting PHP/MySQL thay thế 000webhost |
+| Deploy public và tên website | 1 | Đã deploy HTTPS trên Railway; xem URL và ngoại lệ 000webhost ở trên |
 | Giáo viên thêm/sửa/xóa sinh viên | 1 | Cả hai giáo viên quản lý sinh viên; không được dùng luồng này sửa/xóa giáo viên |
 | Sinh viên sửa thông tin của mình | 1 | Sửa email, điện thoại, mật khẩu; server bỏ qua username, full_name, role, id gửi giả |
 | Danh sách, chi tiết, nhắn tin, sửa/xóa tin | 2 | Mọi tài khoản đã đăng nhập xem hồ sơ; chỉ người gửi sửa/xóa lời nhắn của mình |
@@ -97,17 +101,13 @@ php -S 127.0.0.1:8088 -t public public/router.php
 
 **Cách khác bằng phpMyAdmin:** import `database/schema.sql` trước, rồi `database/seed.sql`. Không chạy thêm `setup.php` sau khi import. Chạy `demo-data.php` là tùy chọn nếu hosting có CLI. Nếu không có CLI, dùng tài khoản giáo viên để giao bài và tạo challenge trên UI.
 
-### Môi trường đã chuẩn bị trên máy Nguyễn Công Dũng
+### Checkout và môi trường kiểm định mới
 
-- Project: `C:\Users\congd\Downloads\challenge1_NguyenCongDung`.
-- PHP portable: `C:\Users\congd\Downloads\challenge1_workspace\runtime\php\php.exe`.
-- MySQL tách riêng: `127.0.0.1:3308`, database `challenge1_nguyencongdung`, dữ liệu trong `challenge1_workspace/runtime/mysql-data`.
-- `config/local.php` đã được cấu hình ở máy này; không nằm trong repository/ZIP nộp mã nguồn.
-- Bản chạy đã có dữ liệu demo; không chạy lại setup. `scripts/start-local.ps1` khởi động lại hai dịch vụ này khi cần.
+Checkout: `C:\Work\Pen\Audit_Challenge1\repository`. Môi trường local kiểm định dùng database riêng, không ghi vào database đang có trên máy. Các đường dẫn Downloads/runtime trong báo cáo ngày 07/12 là lịch sử; với máy mới hãy cài theo hướng dẫn PHP/MySQL hoặc Docker bên dưới.
 
 ## Chạy bằng Docker
 
-Docker chỉ đóng gói môi trường, không phải framework PHP. Chưa chạy Docker build trong phiên này vì Docker daemon tại máy đang tắt; kết quả kiểm thử thực tế dùng PHP/MySQL native nêu trên.
+Docker chỉ đóng gói môi trường, không phải framework PHP. Đã build Docker image và chạy PHP/Apache thật, đạt bộ kiểm thử HTTP và nghiệm thu bổ sung; restart giữ nguyên DB và upload. Compose vẫn cung cấp MySQL riêng cho cài đặt mới.
 
 ```powershell
 Copy-Item .env.example .env
@@ -120,11 +120,13 @@ Mở `http://127.0.0.1:8088`. MySQL tự import schema/seed **chỉ khi volume d
 
 ## Deploy public trên hosting PHP/MySQL
 
+**Bản đang chạy:** https://challenge1-ncd-production.up.railway.app · [Cấu hình Railway và lưu bền dữ liệu](deploy/RAILWAY.md).
+
 **InfinityFree:** xem [gói triển khai và quy trình riêng](deploy/INFINITYFREE.md). Tạo gói bằng `python scripts/package-infinityfree.py`; ZIP nằm cạnh thư mục project. Gói này phù hợp giới hạn chỉ dùng `htdocs` của InfinityFree và không chứa thông tin đăng nhập.
 
 ### Vì sao phải thay 000webhost
 
-Hostinger thông báo 000webhost đóng cửa hoàn toàn ngày **14/10/2024**: [thông báo chính thức](https://www.hostinger.com/blog/000webhost-closes/). Không thể đăng ký lại subdomain `000webhostapp.com` như đề cũ. Cần mentor đồng ý hosting thay thế; vẫn giữ PHP thuần và MySQL.
+Hostinger thông báo 000webhost đóng cửa hoàn toàn ngày **14/10/2024**: [thông báo chính thức](https://www.hostinger.com/blog/000webhost-closes/). Không thể đăng ký lại subdomain `000webhostapp.com` như đề cũ. Người dùng đã chọn Railway thay thế; cần công bố ngoại lệ nhà cung cấp với mentor. PHP thuần và MySQL được giữ đúng đề.
 
 Giữ tên project `challenge1_NguyenCongDung`. Nếu dịch vụ không nhận `_` trong hostname, dùng `challenge1-nguyencongdung` cho slug public và ghi rõ ánh xạ tên trong bài nộp. Chỉ điền URL thật sau khi deploy và kiểm tra từ bên ngoài.
 
@@ -160,28 +162,29 @@ Nếu hosting không cho lưu file ngoài public root, cần cấu hình deny tr
 - Đặt Nginx/Caddy trước `127.0.0.1:8088`, cấu hình DNS và chứng chỉ TLS cho tên miền thật.
 - Đặt `COOKIE_SECURE=true`, restart container web. Ép HTTPS ở reverse proxy, upload body limit tối thiểu 12 MB, timeout đủ cho upload.
 - Backup đồng thời volume MySQL và uploads, không chỉ sao lưu SQL.
-- Đây là hướng dẫn triển khai; chưa được ghi nhận là một bản VPS deploy thành công trong phiên bàn giao này.
+- Phương án VPS là lựa chọn khác; bản public đã nghiệm thu của project dùng Railway theo deploy/RAILWAY.md.
 
-### Checklist kiểm tra sau deploy
+### Checklist nghiệm thu bản public hiện tại
 
-- [ ] Website HTTPS truy cập được từ thiết bị/mạng khác; link không chỉ mở localhost.
-- [ ] Cả bốn tài khoản đăng nhập đúng; mật khẩu demo đúng đề.
-- [ ] Giáo viên thêm/sửa/xóa sinh viên; sinh viên không truy cập được form quản lý bằng URL trực tiếp.
-- [ ] Sinh viên chỉ thay thông tin liên hệ/mật khẩu; họ tên và username giữ nguyên.
-- [ ] Xem danh sách, chi tiết; gửi/sửa/xóa tin của mình.
-- [ ] Upload/tải đề đúng byte; bài nộp gắn đúng assignment; teacher2 cũng xem được.
-- [ ] Student2 không xem danh sách và không tải được file bài làm qua ID trực tiếp.
-- [ ] Challenge chỉ hiện gợi ý trước khi giải; sai không trả thơ; đúng trả thơ có dấu.
-- [ ] URL `/storage`, `/config/local.php`, `/database/seed.sql` không lộ dữ liệu.
-- [ ] Tài liệu nộp có GitHub URL thật, public URL thật, bốn tài khoản, video đúng tên.
+- [x] Website HTTPS public truy cập được bằng HTTP client và trình duyệt, không phụ thuộc localhost.
+- [x] Cả bốn tài khoản đăng nhập đúng; mật khẩu demo đúng đề.
+- [x] Giáo viên thêm/sửa/xóa sinh viên; sinh viên không truy cập được form quản lý bằng URL trực tiếp.
+- [x] Sinh viên chỉ thay thông tin liên hệ/mật khẩu; họ tên và username giữ nguyên.
+- [x] Xem danh sách, chi tiết; gửi/sửa/xóa tin của mình.
+- [x] Upload/tải đề đúng byte; bài nộp gắn đúng assignment; teacher2 cũng xem được.
+- [x] Student2 không xem danh sách và không tải được file bài làm qua ID trực tiếp.
+- [x] Challenge chỉ hiện gợi ý trước khi giải; sai không trả thơ; đúng trả thơ có dấu.
+- [x] URL `/storage`, `/config/local.php`, `/database/seed.sql` không lộ dữ liệu.
+- [x] Tài liệu nộp có GitHub URL thật, public URL thật, bốn tài khoản, video đúng tên.
 
 ## Kiểm thử
 
-69 kiểm tra HTTP gồm chức năng, IDOR/phân quyền, SQL injection, CSRF, XSS, file MIME, dung lượng, path traversal, giới hạn đăng nhập/đoán. Chỉ chạy vào DB demo riêng vì test có tạo dữ liệu.
+69 kiểm tra HTTP gồm chức năng, IDOR/phân quyền, SQL injection, CSRF, XSS, file MIME, dung lượng, path traversal, giới hạn đăng nhập/đoán. Thêm 51 kiểm tra tại `tests/acceptance.py` cho đủ trường CRUD, cả bốn tài khoản, cả hai vai trò và hai kích thước màn hình. Chỉ chạy vào DB demo riêng vì test có tạo dữ liệu.
 
 ```powershell
 python -m pip install requests
 python tests/integration.py --base http://127.0.0.1:8088 --allow-demo-writes
+python tests/acceptance.py --base http://127.0.0.1:8088 --output artifacts/acceptance
 php tests/cleanup.php --allow-demo-writes
 ```
 
@@ -201,10 +204,10 @@ Các kiểm tra trình duyệt dùng Chromium/Playwright; website chạy độc 
 ```powershell
 python -m pip install playwright
 python -m playwright install chromium
-python scripts/record-demo.py
+python scripts/record-demo.py --base https://challenge1-ncd-production.up.railway.app
 ```
 
-Script chạy thao tác thật và ghi WebM vào artifacts/raw-video. Chỉ chạy trên DB demo; script thêm đề/challenge/bài nộp và có thể xung đột nếu username demo_student đã tồn tại. Dùng FFmpeg chuyển WebM sang H.264 MP4, tên nộp **NguyenCongDung_demochallenge1.mp4**. Video đã quay trong bộ bàn giao có phụ đề chương bằng tiếng Việt, không có lời thuyết minh âm thanh.
+Script chạy thao tác thật và ghi WebM vào artifacts/raw-video. Chỉ chạy trên DB demo; script thêm đề/challenge/bài nộp và có thể xung đột nếu username demo_student đã tồn tại. Dùng FFmpeg chuyển WebM sang H.264 MP4, tên nộp **NguyenCongDung_demochallenge1.mp4**; bộ bàn giao cũng có bản cùng nội dung tên **c0ngdUng_demochallenge1.mp4** theo username GitHub để dùng nếu mentor yêu cầu tên tài khoản. Video đã quay trong bộ bàn giao có phụ đề chương bằng tiếng Việt, không có lời thuyết minh âm thanh.
 
 ## Cơ chế challenge
 
