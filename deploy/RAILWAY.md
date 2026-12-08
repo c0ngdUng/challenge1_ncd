@@ -20,11 +20,12 @@ là `/var/www/html/public`; app, config, database và storage nằm ngoài publi
 | --- | --- |
 | `DB_HOST` | `${{MySQL.MYSQLHOST}}` |
 | `DB_PORT` | `${{MySQL.MYSQLPORT}}` |
-| `DB_NAME` | `${{MySQL.MYSQLDATABASE}}` |
+| `DB_NAME` | `challenge1a` (database riêng cho Challenge-1a) |
 | `DB_USER` | Tài khoản MySQL riêng của ứng dụng; template ban đầu cấp qua `${{MySQL.MYSQLUSER}}` |
 | `DB_PASSWORD` | Mật khẩu bí mật tương ứng, đặt trong Railway Variables |
 | `PORT` | `8080` |
 | `COOKIE_SECURE` | `true` |
+| `TRUST_RAILWAY_PROXY` | `true` chỉ với HTTP ingress Railway; dùng X-Real-IP do edge ghi đè cho giới hạn đăng nhập |
 | `STORAGE_PATH` | `/var/www/html/storage` |
 | `INITIALIZE_EMPTY_DATABASE` | `true` cho lần cài đầu; chỉ khởi tạo khi DB hoàn toàn trống |
 
@@ -40,6 +41,9 @@ dừng và giữ nguyên dữ liệu để xử lý. Sau lần cài đầu có t
 
 Healthcheck: `/index.php?page=login`, timeout 300 giây; domain public trỏ cổng 8080.
 Các thông số này được đặt trên dịch vụ Railway, không dùng file config legacy.
+Không bật TCP proxy cho web. Chỉ bật chế độ tin header khi các workload mạng riêng
+trong environment cũng đáng tin cậy. Thiếu/sai X-Real-IP dùng bucket unverified;
+chạy local/shared hosting giữ tùy chọn này false và dùng REMOTE_ADDR.
 
 ## Cập nhật
 

@@ -21,5 +21,6 @@ return [
     'base_path' => '',
     'storage_path' => getenv('STORAGE_PATH') ?: dirname(__DIR__).'/storage',
     'cookie_secure' => getenv('COOKIE_SECURE') !== 'false',
+    'trust_railway_proxy' => getenv('TRUST_RAILWAY_PROXY') === 'true',
     'app_name' => 'Lớp Mình',
 ];

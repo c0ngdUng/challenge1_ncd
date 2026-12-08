@@ -12,5 +12,6 @@ return [
     'base_path' => '', // For example /challenge1 when installed in a subdirectory.
     'storage_path' => dirname(__DIR__).'/storage',
     'cookie_secure' => true, // false ONLY for local HTTP preview.
+    'trust_railway_proxy' => false, // Enable only behind Railway HTTP ingress.
     'app_name' => 'Lớp Mình',
 ];

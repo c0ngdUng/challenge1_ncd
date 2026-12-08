@@ -9,7 +9,7 @@ function action_login(): never
     if (! is_string($password) || strlen($password) > 72 || strlen($username) > 50) {
         fail('Tên đăng nhập hoặc mật khẩu chưa đúng.');
     }
-    $key = hash('sha256', strtolower($username).'|'.($_SERVER['REMOTE_ADDR'] ?? 'local'));
+    $key = hash('sha256', strtolower($username).'|'.client_ip());
     $attempt = query('SELECT * FROM login_attempts WHERE attempt_key = ?', [$key])->fetch();
     if ($attempt && $attempt['failures'] >= 10 && strtotime($attempt['window_started']) > time() - 900) {
         fail('Bạn thử quá nhiều lần. Vui lòng quay lại sau 15 phút.');

@@ -33,6 +33,19 @@ function query(string $sql, array $params = []): PDOStatement
     return $stmt;
 }
 
+function client_ip(): string
+{
+    if (config('trust_railway_proxy') === true) {
+        // Opt in only behind Railway HTTP ingress, which overwrites X-Real-IP.
+        // Missing/invalid headers share a bucket rather than rotating proxy IPs.
+        $address = $_SERVER['HTTP_X_REAL_IP'] ?? '';
+
+        return is_string($address) && filter_var($address, FILTER_VALIDATE_IP) ? $address : 'unverified';
+    }
+
+    return $_SERVER['REMOTE_ADDR'] ?? 'local';
+}
+
 function e(mixed $value): string
 {
     return htmlspecialchars((string) $value, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
